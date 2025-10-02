@@ -1,0 +1,81 @@
+_schema-version: "3.2"
+ID: portailClient-mta
+version: 0.0.5
+modules:
+- name: portailClient-mta-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: portailClient-mta-destination-service
+    parameters:
+      content-target: true
+  - name: portailClient-mta_html_repo_host
+    parameters:
+      service-key:
+        name: portailClient-mta_html_repo_host-key
+  - name: uaa_portailClient-mta
+    parameters:
+      service-key:
+        name: uaa_portailClient-mta-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: portailClient_portailClient-mta_html_repo_host
+          ServiceInstanceName: portailClient-mta-html5-app-host-service
+          ServiceKeyName: portailClient-mta_html_repo_host-key
+          sap.cloud.service: portailClient
+        - Authentication: OAuth2UserTokenExchange
+          Name: portailClient_uaa_portailClient_mta
+          ServiceInstanceName: portailClient-mta-xsuaa-service
+          ServiceKeyName: uaa_portailClient-mta-key
+          sap.cloud.service: portailClient
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: portailClient-mta-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: portailClient-mta_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - portailClient-content.zip
+      name: portailClient
+      target-path: resources/
+- name: portailClient
+  type: html5
+  path: portailClient
+  build-parameters:
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    build-result: dist
+    supported-platforms: []
+resources:
+- name: portailClient-mta-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      version: 1.0.0
+    service: destination
+    service-name: portailClient-mta-destination-service
+    service-plan: lite
+- name: portailClient-mta_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: portailClient-mta-html5-app-host-service
+    service-plan: app-host
+- name: uaa_portailClient-mta
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: portailClient-mta-xsuaa-service
+    service-plan: application

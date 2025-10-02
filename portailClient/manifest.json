@@ -1,0 +1,14 @@
+{
+  "ID": "portailClient",
+  "version": "0.0.5",
+  "title": "Portail Client",
+  "description": "Application Angular Portal Client",
+  "sap.app": {
+    "id": "portailClient",
+    "type": "application",
+    "applicationVersion": {
+      "version": "0.0.5"
+    },
+    "title": "Portail Client"
+  }
+}

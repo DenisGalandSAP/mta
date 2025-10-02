@@ -1,0 +1,55 @@
+{
+  "name": "portail-client",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+  "build": "npm run clean && ng build --configuration production && npm run zip",
+  "build:prod": "ng build --configuration production --optimization --source-map=false && npm run zip",
+  "build:cf": "npm run clean && ng build --configuration production --optimization --source-map=false &&cp package.json dist/&& cp xs-app.json dist/ && cp src/index.html dist/ && cp manifest.json dist/ && npm run zip",
+  "zip": "mkdir -p ./../resources && cd dist/browser && cp ../manifest.json . && cp ../xs-app.json . && cp ../package.json . && npx bestzip ../../../resources/portailClient-content.zip *",
+  "clean": "npx rimraf portailClient-content.zip",
+    "serve:ssr:portailClient": "node dist/portailClient/server/server.mjs"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/compiler": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "@angular/forms": "^20.3.0",
+    "@angular/platform-browser": "^20.3.0",
+    "@angular/platform-server": "^20.3.0",
+    "@angular/router": "^20.3.0",
+    "@angular/ssr": "^20.3.3",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.3",
+    "@angular/cli": "^20.3.3",
+    "@angular/compiler-cli": "^20.3.0",
+    "@types/express": "^5.0.1",
+    "@types/jasmine": "~5.1.0",
+    "@types/node": "^20.17.19",
+    "jasmine-core": "~5.9.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.9.2"
+  }
+}
